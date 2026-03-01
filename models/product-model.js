@@ -1,53 +1,42 @@
 const mongoose = require("mongoose");
 
-const productSchema = new mongoose.Schema(
-  {
+const productsSchema = new mongoose.Schema({
     name: {
-      type: String,
-      required: true,
-      trim: true,
+        type: String,
+        required: true,
+        trim: true,
     },
 
     price: {
-      type: Number,
-      required: true,
+        type: Number,
+        required: true,
     },
 
     discount: {
-      type: Number,
-      default: 0,
+        type: Number,
+        default: 0,
     },
 
     image: {
-      type: String,
-      required: true,
+        type: String,
+        required: true,
     },
 
-    bgColor: {
-      type: String,
-      default: "#ffffff",
+    bgcolor: {
+        type: String,
+        default: "#ffffff",
     },
 
-    panelColor: {
-      type: String,
-      default: "#000000",
+    panelcolor: {
+        type: String,
+        default: "#f3f4f6",
     },
 
-    textColor: {
-      type: String,
-      default: "#000000",
-    },
+    textcolor: {
+        type: String,
+        default: "#111827",
+    }
 
-    description: {
-      type: String,
-    },
+}, { timestamps: true });
 
-    stock: {
-      type: Number,
-      default: 0,
-    },
-  },
-  { timestamps: true }
-);
-
-module.exports = mongoose.model("Product", productSchema);
+module.exports = mongoose.model("Product", productsSchema);

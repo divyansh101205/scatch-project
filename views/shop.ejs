@@ -1,0 +1,62 @@
+<%- include("./partials/header") %>
+
+<div class="w-full min-h-screen flex items-start px-20 py-20 gap-10">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="w-[25%] flex flex-col">
+
+        <h3 class="text-xl font-semibold mb-4">Sort by</h3>
+
+        <form action="/products/shop" method="GET" class="mb-10">
+            <select class="border px-3 py-2 w-full" name="sortby">
+                <option value="">Select</option>
+                <option value="newest">Newest</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+            </select>
+        </form>
+
+        <div class="flex flex-col gap-3">
+            <a href="/products/shop">All Products</a>
+            <a href="/products/shop?discount=true">Discounted Products</a>
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT PRODUCT SECTION -->
+    <div class="w-[75%] grid grid-cols-3 gap-10">
+
+        <% if (products.length === 0) { %>
+            <h2 class="text-xl">No products available</h2>
+        <% } %>
+
+        <% products.forEach(function(product) { %>
+
+            <div 
+                style="background:<%= product.bgcolor %>; padding:20px; border-radius:12px;"
+            >
+
+                <div 
+                    style="background:<%= product.panelcolor %>; color:<%= product.textcolor %>; padding:15px; border-radius:12px;"
+                >
+
+                    <img 
+                        src="/uploads/<%= product.image %>" 
+                        width="200"
+                        class="mb-4 rounded"
+                    >
+
+                    <h2 class="text-lg font-bold"><%= product.name %></h2>
+                    <p>₹ <%= product.price %></p>
+                    <p>Discount: <%= product.discount %>%</p>
+
+                </div>
+
+            </div>
+
+        <% }); %>
+
+    </div>
+
+</div>

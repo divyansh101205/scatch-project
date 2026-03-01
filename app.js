@@ -3,6 +3,9 @@ const app = express();
 const cookieParser = require("cookie-parser");
 const path = require("path");
 require("dotenv").config();
+const session = require("express-session");
+const flash = require("connect-flash");
+
 
 // ✅ Database Connection
 require("./config/mongoose-connection");
@@ -16,6 +19,24 @@ const productsRouter = require("./routes/productsRoutes");
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+app.use("/uploads", express.static("uploads"));
+
+
+
+
+app.use(session({
+  secret: "mysupersecretkey",
+  resave: false,
+  saveUninitialized: false
+}));
+
+app.use(flash());
+
+app.use((req, res, next) => {
+  res.locals.success = req.flash("success");
+  res.locals.error = req.flash("error");
+  next();
+});
 
 // ✅ Static Folder
 app.use(express.static(path.join(__dirname, "public")));
@@ -30,7 +51,7 @@ app.use("/products", productsRouter);
 
 // ✅ Basic Route (for testing)
 app.get("/", (req, res) => {
-  res.send("Premium Bookshop Backend Running 🚀");
+  res.render("index");
 });
 
 // ✅ Start Server
